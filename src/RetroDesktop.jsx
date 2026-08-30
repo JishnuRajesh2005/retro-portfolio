@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
-import { raisedBorder, sunkenBorder } from "../styles/borders";
-import { APPS, DESKTOP_ICONS } from "../config/appRegistry";
-import Window from "../components/Window";
-import DesktopIcon from "../components/DesktopIcon";
-import StartMenu from "../components/StartMenu";
+import { raisedBorder, sunkenBorder } from "./styles/borders";
+import { APPS, DESKTOP_ICONS } from "./config/appRegistry";
+import Window from "./components/Window";
+import DesktopIcon from "./components/DesktopIcon";
+import StartMenu from "./components/StartMenu";
 
 
 /*  RETRO DESKTOP PORTFOLIO — scaffold                                  */
