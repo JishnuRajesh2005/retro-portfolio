@@ -30,15 +30,22 @@ export default function ProjectsApp() {
       p.name.toLowerCase().includes(q.toLowerCase())
   );
   return (
-    <div style={{ height: "100%", overflow: "auto", background: "#c0c0c0" }}>
-      <div style={{ padding: 12, borderBottom: "2px solid #808080" }}>
+    <div style={{ height: "100%", overflow: "auto", background: "#c0c0c0", WebkitOverflowScrolling: "touch" }}>
+      <div style={{ padding: "10px 10px 8px", borderBottom: "2px solid #808080" }}>
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Find a project..."
-          style={{ ...sunkenBorder, width: "100%", padding: 6, fontFamily: "inherit" }}
+          style={{
+            ...sunkenBorder,
+            width: "100%",
+            padding: 6,
+            fontFamily: "inherit",
+            fontSize: 13,
+            boxSizing: "border-box",
+          }}
         />
-        <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: 4, marginTop: 6, flexWrap: "wrap" }}>
           {allTags.map((t) => (
             <button
               key={t}
@@ -47,9 +54,9 @@ export default function ProjectsApp() {
                 ...raisedBorder,
                 background: tag === t ? "#000" : "#ddd",
                 color: tag === t ? "#fff" : "#000",
-                padding: "4px 10px",
+                padding: "3px 8px",
                 cursor: "pointer",
-                fontSize: 12,
+                fontSize: 11,
               }}
             >
               {t === "All" ? t : `#${t}`}
@@ -57,14 +64,14 @@ export default function ProjectsApp() {
           ))}
         </div>
       </div>
-      <div style={{ padding: 12, display: "grid", gap: 12 }}>
+      <div style={{ padding: 10, display: "grid", gap: 10 }}>
         {filtered.map((p) => (
-          <div key={p.name} style={{ ...raisedBorder, background: "#fff", padding: 12 }}>
-            <div style={{ fontWeight: "bold" }}>{p.name}</div>
-            <div style={{ fontSize: 13, margin: "6px 0" }}>{p.desc}</div>
-            <div style={{ display: "flex", gap: 6 }}>
+          <div key={p.name} style={{ ...raisedBorder, background: "#fff", padding: 10 }}>
+            <div style={{ fontWeight: "bold", fontSize: 13, wordBreak: "break-word" }}>{p.name}</div>
+            <div style={{ fontSize: 12, margin: "4px 0", lineHeight: 1.5, wordBreak: "break-word" }}>{p.desc}</div>
+            <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
               {p.tags.map((t) => (
-                <span key={t} style={{ background: "#0a0", color: "#fff", fontSize: 11, padding: "2px 6px" }}>
+                <span key={t} style={{ background: "#0a0", color: "#fff", fontSize: 10, padding: "2px 5px" }}>
                   #{t}
                 </span>
               ))}

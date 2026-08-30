@@ -11,6 +11,7 @@
 html, body, #root {
   width: 100%;
   height: 100%;
+  height: 100dvh; /* dynamic viewport height — fixes mobile address-bar */
   overflow: hidden;
 }
 
@@ -18,4 +19,59 @@ body {
   font-family: "Courier New", monospace;
   -webkit-font-smoothing: none;
   -moz-osx-font-smoothing: unset;
+  /* prevent mobile quirks */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  /* prevent iOS text-size adjust */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* prevent pull-to-refresh / bounce */
+html {
+  overscroll-behavior: none;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* ensure images and media never overflow their containers */
+img, video, canvas, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* scrollbar styling for windowed content — subtle retro look */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track {
+  background: #c0c0c0;
+  border: 1px solid #808080;
+}
+::-webkit-scrollbar-thumb {
+  background: #a0a0a0;
+  border: 2px outset #c0c0c0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #909090;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a0a0a0 #c0c0c0;
+}
+
+/* safe area insets for notched / pill-bar devices (iPhone etc.) */
+@supports (padding: env(safe-area-inset-bottom)) {
+  #root {
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
 }

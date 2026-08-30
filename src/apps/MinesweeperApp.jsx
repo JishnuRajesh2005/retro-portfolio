@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { raisedBorder, sunkenBorder } from "../styles/borders";
+import useViewport from "../hooks/useViewport";
 
 function makeBoard(rows, cols, mineCount, safeIdx) {
   const total = rows * cols;
@@ -41,6 +42,16 @@ export default function MinesweeperApp() {
   const [game, setGame] = useState(null); // { cells, neighbors }
   const [status, setStatus] = useState("playing"); // playing | won | lost
   const [flagCount, setFlagCount] = useState(0);
+  const { vw } = useViewport();
+
+  /* Calculate cell size to fit available width.
+     The window content area is the constraining factor.
+     We leave room for padding (8px each side) + sunkenBorder (2px each) + some margin. */
+  const cellSize = useMemo(() => {
+    const available = Math.min(vw - 32, 400); // max 400 for large screens
+    const size = Math.floor(available / COLS);
+    return Math.max(18, Math.min(size, 30)); // clamp 18..30px
+  }, [vw]);
 
   const reveal = (cells, neighbors, start) => {
     const stack = [start];
@@ -99,6 +110,7 @@ export default function MinesweeperApp() {
   };
 
   const numberColors = ["", "#0000fe", "#017e02", "#fe0000", "#010080", "#7e0002", "#008081", "#000", "#808080"];
+  const cellFontSize = Math.max(10, cellSize - 12);
 
   return (
     <div style={{ height: "100%", background: "#c0c0c0", display: "flex", flexDirection: "column", padding: 8 }}>
@@ -111,6 +123,7 @@ export default function MinesweeperApp() {
           alignItems: "center",
           padding: "4px 8px",
           marginBottom: 8,
+          flexShrink: 0,
         }}
       >
         <div style={{ ...sunkenBorder, background: "#000", color: "#f00", padding: "2px 6px", fontFamily: "monospace", fontWeight: "bold" }}>
@@ -127,11 +140,12 @@ export default function MinesweeperApp() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: `repeat(${COLS}, 24px)`,
+          gridTemplateColumns: `repeat(${COLS}, ${cellSize}px)`,
           gap: 0,
           ...sunkenBorder,
           background: "#808080",
           alignSelf: "center",
+          flexShrink: 0,
         }}
       >
         {Array.from({ length: ROWS * COLS }).map((_, i) => {
@@ -143,12 +157,12 @@ export default function MinesweeperApp() {
               onClick={() => handleClick(i)}
               onContextMenu={(e) => handleFlag(e, i)}
               style={{
-                width: 24,
-                height: 24,
+                width: cellSize,
+                height: cellSize,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 12,
+                fontSize: cellFontSize,
                 fontWeight: "bold",
                 fontFamily: "monospace",
                 cursor: "pointer",
@@ -163,7 +177,7 @@ export default function MinesweeperApp() {
           );
         })}
       </div>
-      <div style={{ textAlign: "center", marginTop: 8, fontSize: 11, opacity: 0.7 }}>
+      <div style={{ textAlign: "center", marginTop: 8, fontSize: 11, opacity: 0.7, flexShrink: 0 }}>
         Left-click to reveal · Right-click to flag
         {status === "lost" && <div style={{ color: "red", fontWeight: "bold" }}>You hit a mine!</div>}
         {status === "won" && <div style={{ color: "green", fontWeight: "bold" }}>You win!</div>}

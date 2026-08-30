@@ -6,7 +6,15 @@ export default function AboutApp() {
   const tabs = ["Home", "Experience", "Publications", "Contact"];
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-      <div style={{ display: "flex", borderBottom: "2px solid #404040", background: "#c0c0c0" }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          borderBottom: "2px solid #404040",
+          background: "#c0c0c0",
+          flexShrink: 0,
+        }}
+      >
         {tabs.map((t) => (
           <button
             key={t}
@@ -14,24 +22,37 @@ export default function AboutApp() {
             style={{
               ...raisedBorder,
               background: tab === t ? "#dfdfdf" : "#c0c0c0",
-              padding: "6px 14px",
+              padding: "5px 10px",
               fontFamily: "inherit",
               fontWeight: "bold",
               cursor: "pointer",
-              fontSize: 13,
+              fontSize: 12,
+              whiteSpace: "nowrap",
             }}
           >
             {t}
           </button>
         ))}
       </div>
-      <div style={{ flex: 1, padding: 16, overflow: "auto", background: "#0d0d0d", color: "#0f0" }}>
+      <div
+        style={{
+          flex: 1,
+          padding: "12px 14px",
+          overflow: "auto",
+          background: "#0d0d0d",
+          color: "#0f0",
+          minHeight: 0,
+          WebkitOverflowScrolling: "touch",
+          fontSize: 13,
+          lineHeight: 1.6,
+        }}
+      >
         {tab === "Home" && (
           <>
-            <div style={{ color: "#fff", fontSize: 20, fontWeight: "bold", marginBottom: 4 }}>
+            <div style={{ color: "#fff", fontSize: 18, fontWeight: "bold", marginBottom: 4, wordBreak: "break-word" }}>
               (#ID_2005) Jishnu Rajesh
             </div>
-            <div style={{ opacity: 0.6, marginBottom: 16 }}>Chennai, Tamil Nadu</div>
+            <div style={{ opacity: 0.6, marginBottom: 14 }}>Chennai, Tamil Nadu</div>
             <ul style={{ lineHeight: 1.8, paddingLeft: 18 }}>
               <li>BCA – Data Science (Hons.) student at SRM Institute of Science and Technology, CGPA 9.41.</li>
               <li>
@@ -41,9 +62,9 @@ export default function AboutApp() {
               <li>Gold Medalist, Dept. of Mathematics and Statistics · Academic Topper 2023–24, Dept. of Computer Applications.</li>
               <li>Convenor, Directorate of Student Affairs – Gaming Club.</li>
             </ul>
-            <div style={{ marginTop: 20, ...sunkenBorder, background: "#000", padding: 12 }}>
+            <div style={{ marginTop: 18, ...sunkenBorder, background: "#000", padding: 10 }}>
               <div style={{ color: "#fff", fontWeight: "bold", marginBottom: 6 }}>Skills</div>
-              <div style={{ fontSize: 12, lineHeight: 1.7 }}>
+              <div style={{ fontSize: 11, lineHeight: 1.7 }}>
                 <b>Languages:</b> Python, C++, Java, SQL<br />
                 <b>ML/AI:</b> PyTorch, TensorFlow, Scikit-learn, Ray RLlib, OpenCV, LangChain, Ollama, Gemini API<br />
                 <b>Data:</b> Pandas, NumPy, Matplotlib, OpenAP, PaddleOCR<br />
@@ -53,17 +74,21 @@ export default function AboutApp() {
           </>
         )}
         {tab === "Experience" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <div style={{ ...sunkenBorder, background: "#000", padding: 12 }}>
-              <div style={{ color: "#fff", fontWeight: "bold" }}>Project Intern — Ashok Leyland Pvt. Ltd.</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ ...sunkenBorder, background: "#000", padding: 10 }}>
+              <div style={{ color: "#fff", fontWeight: "bold", wordBreak: "break-word" }}>
+                Project Intern — Ashok Leyland Pvt. Ltd.
+              </div>
               <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 6 }}>Dec 2025 – Jan 2026</div>
               <div style={{ fontSize: 12, lineHeight: 1.6 }}>
                 Analyzed MPAS manufacturing data (baselining, validation, trend analysis) and presented
                 data science findings as actionable KPIs to business executives.
               </div>
             </div>
-            <div style={{ ...sunkenBorder, background: "#000", padding: 12 }}>
-              <div style={{ color: "#fff", fontWeight: "bold" }}>AI/ML Intern — Xtract.io Pvt. Ltd.</div>
+            <div style={{ ...sunkenBorder, background: "#000", padding: 10 }}>
+              <div style={{ color: "#fff", fontWeight: "bold", wordBreak: "break-word" }}>
+                AI/ML Intern — Xtract.io Pvt. Ltd.
+              </div>
               <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 6 }}>May 2025 – June 2025</div>
               <div style={{ fontSize: 12, lineHeight: 1.6 }}>
                 Helped build an automated product-matching system combining rule-based logic and
@@ -73,11 +98,11 @@ export default function AboutApp() {
           </div>
         )}
         {tab === "Publications" && (
-          <div style={{ ...sunkenBorder, background: "#000", padding: 12 }}>
-            <div style={{ color: "#fff", fontWeight: "bold", marginBottom: 4 }}>
+          <div style={{ ...sunkenBorder, background: "#000", padding: 10 }}>
+            <div style={{ color: "#fff", fontWeight: "bold", marginBottom: 4, wordBreak: "break-word" }}>
               Time Bound Digital Ticketing Enforcement for Smart Urban Transport Systems
             </div>
-            <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 8 }}>
+            <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 8, wordBreak: "break-word" }}>
               Vyomesh B, Jishnu R — Arimaa Nokku, ICIKS 2026, Vol. 1, Issue 1, July 2026
             </div>
             <div style={{ fontSize: 12, lineHeight: 1.6 }}>
@@ -87,7 +112,7 @@ export default function AboutApp() {
           </div>
         )}
         {tab === "Contact" && (
-          <div style={{ fontSize: 13, lineHeight: 2 }}>
+          <div style={{ fontSize: 13, lineHeight: 2, wordBreak: "break-all" }}>
             <div>📧 rjishnu2005@gmail.com</div>
             <div>📱 +91 9345807805</div>
             <div>

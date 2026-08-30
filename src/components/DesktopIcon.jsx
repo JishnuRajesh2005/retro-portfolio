@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function DesktopIcon({ label, icon, onOpen }) {
+export default function DesktopIcon({ label, icon, isMobile, onOpen }) {
   return (
     <div
       onDoubleClick={onOpen}
@@ -9,22 +9,24 @@ export default function DesktopIcon({ label, icon, onOpen }) {
         if (e.detail === 1 && e.nativeEvent?.pointerType === "touch") onOpen();
       }}
       style={{
-        width: 84,
+        width: isMobile ? 64 : 84,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 4,
+        gap: isMobile ? 2 : 4,
         cursor: "pointer",
         userSelect: "none",
       }}
     >
-      <div style={{ fontSize: 34 }}>{icon}</div>
+      <div style={{ fontSize: isMobile ? 28 : 34 }}>{icon}</div>
       <div
         style={{
           color: "#fff",
-          fontSize: 12,
+          fontSize: isMobile ? 10 : 12,
           textShadow: "1px 1px 1px #000",
           textAlign: "center",
+          wordBreak: "break-word",
+          lineHeight: 1.2,
         }}
       >
         {label}

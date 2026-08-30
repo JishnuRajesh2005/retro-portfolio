@@ -1,8 +1,9 @@
 import React, { useRef, useCallback, useEffect } from "react";
 import { raisedBorder, sunkenBorder } from "../styles/borders";
+import { calcDvh } from "../hooks/useViewport";
 import { APPS } from "../config/appRegistry";
 
-export default function Window({ win, isActive, onClose, onMinimize, onFocus, onMove }) {
+export default function Window({ win, isActive, isMobile, taskbarH, onClose, onMinimize, onFocus, onMove }) {
   const dragRef = useRef(null);
 
   const startDrag = useCallback(
@@ -33,7 +34,7 @@ export default function Window({ win, isActive, onClose, onMinimize, onFocus, on
       );
       const newY = Math.max(
         0,
-        Math.min(clientY - offsetY, window.innerHeight - 44 - 30)
+        Math.min(clientY - offsetY, window.innerHeight - taskbarH - 30)
       );
       onMove(win.id, newX, newY);
     };
@@ -46,7 +47,7 @@ export default function Window({ win, isActive, onClose, onMinimize, onFocus, on
 
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", stop);
-    window.addEventListener("touchmove", onTouchMove);
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", stop);
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
@@ -54,10 +55,20 @@ export default function Window({ win, isActive, onClose, onMinimize, onFocus, on
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", stop);
     };
-  }, [win.id, onMove]);
+  }, [win.id, taskbarH, onMove]);
 
   if (win.minimized) return null;
   const app = APPS[win.appId];
+
+  /* on mobile, windows are always full-width and stacked from top */
+  const mobileOverrides = isMobile
+    ? {
+        left: 2,
+        top: 2,
+        width: "calc(100vw - 4px)",
+        height: calcDvh(`100dvh - ${taskbarH + 4}px`),
+      }
+    : {};
 
   return (
     <div
@@ -68,44 +79,69 @@ export default function Window({ win, isActive, onClose, onMinimize, onFocus, on
         top: win.y,
         width: win.w,
         height: win.h,
+        maxWidth: "calc(100vw - 4px)",
+        maxHeight: calcDvh(`100dvh - ${taskbarH + 4}px`),
         zIndex: win.z,
         ...raisedBorder,
         background: "#c0c0c0",
         display: "flex",
         flexDirection: "column",
-        boxShadow: "4px 4px 10px rgba(0,0,0,0.4)",
+        boxShadow: isMobile ? "2px 2px 6px rgba(0,0,0,0.3)" : "4px 4px 10px rgba(0,0,0,0.4)",
+        ...mobileOverrides,
       }}
     >
       {/* title bar */}
       <div
-        onMouseDown={onMouseDown}
-        onTouchStart={onTouchStart}
+        onMouseDown={isMobile ? undefined : onMouseDown}
+        onTouchStart={isMobile ? undefined : onTouchStart}
         style={{
           background: isActive
             ? "linear-gradient(90deg, #000080, #1084d0)"
             : "linear-gradient(90deg, #808080, #a0a0a0)",
           color: "#fff",
-          padding: "4px 6px",
+          padding: isMobile ? "3px 4px" : "4px 6px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          cursor: "grab",
+          cursor: isMobile ? "default" : "grab",
           fontWeight: "bold",
-          fontSize: 13,
+          fontSize: isMobile ? 12 : 13,
           userSelect: "none",
+          flexShrink: 0,
         }}
       >
-        <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <span>{app.icon}</span>
-          {app.title}
+        <span
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: isMobile ? 4 : 6,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            minWidth: 0,
+          }}
+        >
+          <span style={{ flexShrink: 0 }}>{app.icon}</span>
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{app.title}</span>
         </span>
-        <span style={{ display: "flex", gap: 4 }}>
+        <span style={{ display: "flex", gap: isMobile ? 2 : 4, flexShrink: 0 }}>
           <button
             onClick={(e) => {
               e.stopPropagation();
               onMinimize(win.id);
             }}
-            style={{ ...raisedBorder, width: 20, height: 20, fontSize: 12, cursor: "pointer", background: "#c0c0c0" }}
+            style={{
+              ...raisedBorder,
+              width: isMobile ? 18 : 20,
+              height: isMobile ? 18 : 20,
+              fontSize: isMobile ? 10 : 12,
+              cursor: "pointer",
+              background: "#c0c0c0",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 0,
+            }}
           >
             _
           </button>
@@ -114,14 +150,36 @@ export default function Window({ win, isActive, onClose, onMinimize, onFocus, on
               e.stopPropagation();
               onClose(win.id);
             }}
-            style={{ ...raisedBorder, width: 20, height: 20, fontSize: 12, cursor: "pointer", background: "#c0c0c0" }}
+            style={{
+              ...raisedBorder,
+              width: isMobile ? 18 : 20,
+              height: isMobile ? 18 : 20,
+              fontSize: isMobile ? 10 : 12,
+              cursor: "pointer",
+              background: "#c0c0c0",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 0,
+            }}
           >
             ✕
           </button>
         </span>
       </div>
       {/* content */}
-      <div style={{ flex: 1, ...sunkenBorder, margin: 2, overflow: "hidden" }}>{app.render()}</div>
+      <div
+        style={{
+          flex: 1,
+          ...sunkenBorder,
+          margin: 2,
+          overflow: "auto",
+          minHeight: 0, /* crucial for flex child overflow to work */
+          WebkitOverflowScrolling: "touch",
+        }}
+      >
+        {app.render()}
+      </div>
     </div>
   );
 }

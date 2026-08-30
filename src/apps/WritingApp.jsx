@@ -63,29 +63,59 @@ export default function WritingApp() {
   if (open !== null) {
     const p = posts[open];
     return (
-      <div style={{ padding: 20, background: "#111", color: "#eee", height: "100%", overflow: "auto" }}>
+      <div
+        style={{
+          padding: "14px 16px",
+          background: "#111",
+          color: "#eee",
+          height: "100%",
+          overflow: "auto",
+          WebkitOverflowScrolling: "touch",
+        }}
+      >
         <button
           onClick={() => setOpen(null)}
-          style={{ ...raisedBorder, background: "#c0c0c0", padding: "4px 10px", marginBottom: 16, cursor: "pointer" }}
+          style={{
+            ...raisedBorder,
+            background: "#c0c0c0",
+            padding: "4px 10px",
+            marginBottom: 14,
+            cursor: "pointer",
+            fontSize: 12,
+          }}
         >
           ← Writing
         </button>
-        <h1 style={{ fontFamily: "monospace" }}>{p.title}</h1>
-        <div style={{ opacity: 0.6, marginBottom: 20 }}>{p.tag} · {p.date}</div>
-        <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.8 }}>{p.content}</p>
+        <h1 style={{ fontFamily: "monospace", fontSize: "clamp(16px, 4vw, 24px)", wordBreak: "break-word" }}>
+          {p.title}
+        </h1>
+        <div style={{ opacity: 0.6, marginBottom: 16, fontSize: 12 }}>
+          {p.tag} · {p.date}
+        </div>
+        <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.8, fontSize: "clamp(12px, 3vw, 15px)" }}>{p.content}</p>
       </div>
     );
   }
   return (
-    <div style={{ padding: 16, background: "#eee", height: "100%", overflow: "auto" }}>
+    <div
+      style={{
+        padding: 12,
+        background: "#eee",
+        height: "100%",
+        overflow: "auto",
+        WebkitOverflowScrolling: "touch",
+      }}
+    >
       {posts.map((p, i) => (
         <div
           key={i}
           onClick={() => setOpen(i)}
-          style={{ ...raisedBorder, background: "#fff", padding: 12, marginBottom: 10, cursor: "pointer" }}
+          style={{ ...raisedBorder, background: "#fff", padding: 10, marginBottom: 8, cursor: "pointer" }}
         >
-          <div style={{ fontWeight: "bold" }}>{p.title}</div>
-          <div style={{ fontSize: 12, opacity: 0.6 }}>{p.tag} · {p.date}</div>
+          <div style={{ fontWeight: "bold", fontSize: 13 }}>{p.title}</div>
+          <div style={{ fontSize: 11, opacity: 0.6 }}>
+            {p.tag} · {p.date}
+          </div>
         </div>
       ))}
     </div>
