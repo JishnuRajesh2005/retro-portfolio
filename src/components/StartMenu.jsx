@@ -48,6 +48,9 @@ export default function StartMenu({ onOpenApp, onClose }) {
           It's now safe to turn off
           <br />
           your computer.
+          <br />
+          <br />
+          haha you thought
           <div
             style={{
               fontSize: 13,
@@ -57,7 +60,7 @@ export default function StartMenu({ onOpenApp, onClose }) {
               textShadow: "none",
             }}
           >
-            (click anywhere to return)
+            (click anywhere bro sorry)
           </div>
         </div>
       </div>
