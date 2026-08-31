@@ -4,6 +4,10 @@ export default function DesktopIcon({ label, icon, isMobile, onOpen }) {
   return (
     <div
       onDoubleClick={onOpen}
+      onTouchEnd={(e) => {
+        e.preventDefault();
+        onOpen();
+      }}
       onClick={(e) => {
         // single-tap-to-open on actual touch input (not on hybrid devices)
         if (e.detail === 1 && e.nativeEvent?.pointerType === "touch") onOpen();

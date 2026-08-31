@@ -78,10 +78,15 @@ export default function StartMenu({ isMobile, taskbarH, onOpenApp, onClose }) {
       {/* click-away overlay */}
       <div
         onClick={onClose}
+        onTouchEnd={(e) => {
+          e.preventDefault();
+          onClose();
+        }}
         style={{
           position: "fixed",
           inset: 0,
           zIndex: 9998,
+          cursor: "pointer"
         }}
       />
 
