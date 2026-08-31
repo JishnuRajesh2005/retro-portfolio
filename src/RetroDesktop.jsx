@@ -154,10 +154,14 @@ export default function RetroDesktop() {
             cursor: "pointer",
             fontFamily: "inherit",
             fontSize: isMobile ? 12 : 14,
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
             flexShrink: 0,
           }}
         >
-          🪟 Start
+          <img src="/icons/windows.ico" alt="Start" style={{ width: 16, height: 16, imageRendering: 'pixelated' }} draggable="false" />
+          Start
         </button>
         {startMenuOpen && (
           <StartMenu

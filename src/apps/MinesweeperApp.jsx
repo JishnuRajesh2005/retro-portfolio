@@ -42,7 +42,8 @@ export default function MinesweeperApp() {
   const [game, setGame] = useState(null); // { cells, neighbors }
   const [status, setStatus] = useState("playing"); // playing | won | lost
   const [flagCount, setFlagCount] = useState(0);
-  const { vw } = useViewport();
+  const [flagMode, setFlagMode] = useState(false);
+  const { vw, isMobile } = useViewport();
 
   /* Calculate cell size to fit available width.
      The window content area is the constraining factor.
@@ -77,6 +78,16 @@ export default function MinesweeperApp() {
       cells = game.cells.map((c) => ({ ...c }));
       neighbors = game.neighbors;
     }
+
+    if (flagMode) {
+      if (!cells[i].revealed) {
+        cells[i].flagged = !cells[i].flagged;
+        setFlagCount((f) => f + (cells[i].flagged ? 1 : -1));
+        setGame({ cells, neighbors });
+      }
+      return;
+    }
+
     if (cells[i].flagged) return;
     if (cells[i].mine) {
       cells.forEach((c) => {
@@ -135,7 +146,26 @@ export default function MinesweeperApp() {
         >
           {status === "lost" ? "😵" : status === "won" ? "😎" : "🙂"}
         </button>
-        <div style={{ width: 40 }} />
+        {isMobile ? (
+          <button
+            onClick={() => setFlagMode((prev) => !prev)}
+            style={{
+              ...(flagMode ? sunkenBorder : raisedBorder),
+              background: flagMode ? "#a0a0a0" : "#c0c0c0",
+              width: 32,
+              height: 32,
+              fontSize: 16,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            🚩
+          </button>
+        ) : (
+          <div style={{ width: 40 }} />
+        )}
       </div>
       <div
         style={{
@@ -178,7 +208,7 @@ export default function MinesweeperApp() {
         })}
       </div>
       <div style={{ textAlign: "center", marginTop: 8, fontSize: 11, opacity: 0.7, flexShrink: 0 }}>
-        Left-click to reveal · Right-click to flag
+        {isMobile ? "Tap to reveal · Use 🚩 button to flag" : "Left-click to reveal · Right-click to flag"}
         {status === "lost" && <div style={{ color: "red", fontWeight: "bold" }}>You hit a mine!</div>}
         {status === "won" && <div style={{ color: "green", fontWeight: "bold" }}>You win!</div>}
       </div>
